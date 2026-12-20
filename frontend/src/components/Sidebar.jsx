@@ -19,6 +19,8 @@ export default function Sidebar({
   onSelectTab,
   incomingPendingCount,
   currentFactory,
+  userEmail,
+  onLogout,
   mobileOpen,
   onCloseMobile,
 }) {
@@ -76,17 +78,32 @@ export default function Sidebar({
         })}
       </nav>
 
-      <div className="p-4 border-t border-slate-800">
+      <div className="p-4 border-t border-slate-800 space-y-2.5">
         <div className="rounded-lg bg-slate-800/70 p-3 border border-slate-700/60">
           <div className="flex items-center gap-2 text-xs font-medium text-white">
             <IconFactory className="w-4 h-4 text-sky-400 shrink-0" />
             <span className="truncate">{currentFactory.name}</span>
           </div>
           <p className="mt-1 text-[11px] text-slate-400 truncate">{currentFactory.location}</p>
-          <span className="mt-2 inline-block rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-300 border border-amber-500/30">
-            Simulated Demo Profile
+          {userEmail && <p className="mt-0.5 text-[10px] text-slate-500 truncate">{userEmail}</p>}
+          <span
+            className={`mt-2 inline-block rounded px-1.5 py-0.5 text-[10px] font-medium border ${
+              currentFactory.isSimulated
+                ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                : 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+            }`}
+          >
+            {currentFactory.isSimulated ? 'Simulated Demo Profile' : 'Registered (Unverified)'}
           </span>
         </div>
+
+        <button
+          type="button"
+          onClick={onLogout}
+          className="w-full rounded-md border border-slate-700 bg-slate-800/50 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer"
+        >
+          Sign Out
+        </button>
       </div>
     </div>
   )

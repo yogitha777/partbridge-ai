@@ -1,10 +1,5 @@
 import { useState } from 'react'
-import {
-  CURRENT_FACTORY_ID,
-  PART_CATEGORIES,
-  PART_CONDITIONS,
-  SIMULATED_FACTORIES,
-} from '../data/simulatedData.js'
+import { PART_CATEGORIES, PART_CONDITIONS } from '../data/simulatedData.js'
 import { IconClose } from './Icons.jsx'
 
 const EMPTY_FORM = {
@@ -13,14 +8,14 @@ const EMPTY_FORM = {
   category: PART_CATEGORIES[0],
   quantity: '1',
   condition: 'New',
-  factoryId: CURRENT_FACTORY_ID,
   unitPriceInr: '',
   specs: '',
 }
 
-export default function AddPartModal({ isOpen, onClose, onAddPart }) {
+export default function AddPartModal({ isOpen, currentFactory, onClose, onAddPart }) {
   const [form, setForm] = useState(EMPTY_FORM)
   const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
 
   if (!isOpen) return null
 
@@ -29,7 +24,7 @@ export default function AddPartModal({ isOpen, onClose, onAddPart }) {
     if (error) setError('')
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     const qty = Number(form.quantity)
     const price = form.unitPriceInr ? Number(form.unitPriceInr) : 0
@@ -47,27 +42,31 @@ export default function AddPartModal({ isOpen, onClose, onAddPart }) {
       return
     }
 
-    onAddPart({
-      name: form.name.trim(),
-      partNumber: form.partNumber.trim().toUpperCase(),
-      category: form.category,
-      quantity: qty,
-      condition: form.condition,
-      factoryId: form.factoryId,
-      unitPriceInr: price,
-      specs: form.specs.trim() || 'Specifications pending entry',
-      keywords: [
-        ...form.name.toLowerCase().split(/\s+/),
-        form.partNumber.toLowerCase(),
-        form.category.toLowerCase(),
-        ...form.specs.toLowerCase().split(/[\s,|]+/),
-      ].filter((w) => w.length >= 2),
-      isSimulated: true,
-    })
-
-    setForm(EMPTY_FORM)
+    setSaving(true)
     setError('')
-    onClose()
+    try {
+      await onAddPart({
+        name: form.name.trim(),
+        partNumber: form.partNumber.trim().toUpperCase(),
+        category: form.category,
+        quantity: qty,
+        condition: form.condition,
+        unitPriceInr: price,
+        specs: form.specs.trim() || 'Specifications pending entry',
+        keywords: [
+          ...form.name.toLowerCase().split(/\s+/),
+          form.partNumber.toLowerCase(),
+          form.category.toLowerCase(),
+          ...form.specs.toLowerCase().split(/[\s,|]+/),
+        ].filter((w) => w.length >= 2),
+      })
+      setForm(EMPTY_FORM)
+      onClose()
+    } catch (err) {
+      setError(err.message || 'Failed to save spare part.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -85,7 +84,7 @@ export default function AddPartModal({ isOpen, onClose, onAddPart }) {
               Add Spare Part
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Adds to session inventory only (persisted via backend API in Phase 4).
+              Saved directly to SQLite under <strong>{currentFactory.name}</strong>.
             </p>
           </div>
           <button
@@ -174,24 +173,7 @@ export default function AddPartModal({ isOpen, onClose, onAddPart }) {
               </select>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
-                Factory (Simulated)
-              </label>
-              <select
-                value={form.factoryId}
-                onChange={(e) => handleChange('factoryId', e.target.value)}
-                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm bg-white focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
-              >
-                {SIMULATED_FACTORIES.map((fac) => (
-                  <option key={fac.id} value={fac.id}>
-                    {fac.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
+            <div className="sm:col-span-2">
               <label className="block text-xs font-medium text-slate-700 mb-1">
                 Est. Unit Price (INR)
               </label>
@@ -230,9 +212,10 @@ export default function AddPartModal({ isOpen, onClose, onAddPart }) {
             </button>
             <button
               type="submit"
-              className="rounded-md bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 cursor-pointer"
+              disabled={saving}
+              className="rounded-md bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-60 cursor-pointer"
             >
-              Save to Inventory
+              {saving ? 'Saving...' : 'Save to Inventory'}
             </button>
           </div>
         </form>

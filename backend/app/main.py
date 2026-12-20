@@ -1,18 +1,29 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.router import api_router
 from app.core.config import DEFAULT_REGION_CENTER, get_settings
+from app.db.init_db import init_db
 
 settings = get_settings()
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    init_db()
+    yield
+
+
 app = FastAPI(
     title=settings.app_name,
-    version="0.1.0",
+    version="0.3.0",
     description=(
-        "PartBridge AI backend foundation (Phase 1). "
+        "PartBridge AI backend API (Phase 3: Auth, SQLite Database, Inventory & Requests). "
         "Core features work locally without paid API keys."
     ),
+    lifespan=lifespan,
 )
 
 app.add_middleware(

@@ -4,7 +4,7 @@ A hackathon project that helps factories reduce production downtime by discoveri
 
 **Sample demonstration region:** Auto Nagar, Visakhapatnam, Andhra Pradesh (later phases will use simulated factories and inventory, clearly labeled as simulated and distinguished from verified suppliers).
 
-## Current Status: Phase 2 Complete (Frontend UI & Dashboards)
+## Current Status: Phase 3 Complete (Backend, Database & Authentication)
 
 Actually implemented in Phase 1:
 - Monorepo folder structure (`backend/`, `frontend/`, `docs/`)
@@ -17,7 +17,7 @@ Actually implemented in Phase 1:
 - Architecture notes in `docs/architecture.md`
 
 Not implemented yet:
-- Authentication API endpoints, registration/login UI, and full database models (Phase 3)
+- Auth API (`/api/v1/auth/register`, `/login`, `/me`), SQLite models (`Factory`, `User`, `InventoryItem`, `SparePartRequest`), owner-enforced CRUD, idempotent Auto Nagar seed (`python -m app.db.seed`), and Login/Register UI with in-memory JWT storage (complete)
 - Spare-part inventory CRUD and Auto Nagar sample data (Phase 4)
 - Local AI-assisted search and compatibility matching engine (Phase 5)
 - Leaflet supplier map and spare-part request tracking (Phase 6)
@@ -28,7 +28,7 @@ Not implemented yet:
 
 1. **Phase 1: Project setup and architecture** *(complete)*
 2. **Phase 2: Frontend UI and dashboards** *(complete — simulated session data)*
-3. **Phase 3: Backend, database and authentication** *(pending)*
+3. **Phase 3: Backend, database and authentication** *(complete — FastAPI, SQLite, JWT auth & React integration)*
 4. **Phase 4: Inventory management and sample data** *(pending)*
 5. **Phase 5: AI-powered search and matching** *(pending)*
 6. **Phase 6: Supplier discovery and request tracking** *(pending)*

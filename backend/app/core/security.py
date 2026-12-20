@@ -7,17 +7,28 @@ from jwt import InvalidTokenError
 
 from app.core.config import get_settings
 
+MAX_BCRYPT_BYTES = 72
+
+
+def validate_password_byte_length(password: str) -> None:
+    if len(password.encode("utf-8")) > MAX_BCRYPT_BYTES:
+        raise ValueError("Password must not exceed 72 UTF-8 bytes.")
+
 
 def hash_password(password: str) -> str:
+    validate_password_byte_length(password)
     password_bytes = password.encode("utf-8")
     salt = bcrypt.gensalt(rounds=12)
     return bcrypt.hashpw(password_bytes, salt).decode("utf-8")
 
 
 def verify_password(plain_password: str, password_hash: str) -> bool:
+    password_bytes = plain_password.encode("utf-8")
+    if len(password_bytes) > MAX_BCRYPT_BYTES:
+        return False
     try:
         return bcrypt.checkpw(
-            plain_password.encode("utf-8"),
+            password_bytes,
             password_hash.encode("utf-8"),
         )
     except ValueError:
