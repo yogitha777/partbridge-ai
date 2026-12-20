@@ -1,0 +1,39 @@
+# Render Blueprint for PartBridge AI Backend (FastAPI + SQLite)
+# NOTE: Do NOT deploy publicly or push secrets without review.
+# IMPORTANT SQLite WARNING:
+#   Render's FREE web service tier uses an ephemeral filesystem — any SQLite
+#   file (partbridge.db) will reset on redeployments or restarts.
+#   Options:
+#     1. For persistent SQLite: use a paid plan with a Render Persistent Disk
+#        and set DATABASE_URL=sqlite:////var/data/partbridge.db.
+#     2. For a stateless demo only: manually run `python -m app.db.seed`
+#        (or opt into seeding on startup intentionally).
+#     3. For long-term production: migrate DATABASE_URL to managed PostgreSQL.
+
+services:
+  - type: web
+    name: partbridge-ai-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: APP_NAME
+        value: PartBridge AI API
+      - key: DATABASE_URL
+        value: sqlite:///./partbridge.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      # Set this in the Render dashboard to your exact Vercel URL (no trailing slash)
+      - key: CORS_ORIGINS
+        sync: false
+      # Optional: leave unset to run 100% offline with zero paid API keys
+      - key: GEMINI_API_KEY
+        sync: false
