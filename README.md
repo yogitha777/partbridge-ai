@@ -4,7 +4,7 @@ A hackathon project that helps factories reduce production downtime by discoveri
 
 **Sample demonstration region:** Auto Nagar, Visakhapatnam, Andhra Pradesh (later phases will use simulated factories and inventory, clearly labeled as simulated and distinguished from verified suppliers).
 
-## Current Status: Phases 4 & 5 Complete (Spec Data & Offline Matching Engine)
+## Current Status: Phases 6 & 7 Complete (Supplier Map & Analytics Dashboard)
 
 Actually implemented in Phase 1:
 - Monorepo folder structure (`backend/`, `frontend/`, `docs/`)
@@ -20,8 +20,8 @@ Not implemented yet:
 - Auth API (`/api/v1/auth/register`, `/login`, `/me`), SQLite models (`Factory`, `User`, `InventoryItem`, `SparePartRequest`), owner-enforced CRUD, idempotent Auto Nagar seed (`python -m app.db.seed`), and Login/Register UI with in-memory JWT storage (complete)
 - Spare-part inventory CRUD and Auto Nagar sample data with structured specs, conflict & missing-spec examples (complete)
 - Offline deterministic Python technical-specification matching engine (`GET /api/v1/inventory/matches`) with exact/potential classification and Human Verification Required warnings (complete)
-- Leaflet supplier map and spare-part request tracking (Phase 6)
-- Downtime and savings analytics dashboard (Phase 7)
+- Leaflet + OpenStreetMap supplier map with simulated Auto Nagar coordinates, popups, and inventory filtering (complete)
+- Analytics dashboard backed by `GET /api/v1/analytics/summary` with explicit illustrative savings assumptions (complete)
 - Deployment configuration and final demo preparation (Phase 8)
 
 ## Development Roadmap (8 Phases)
@@ -31,8 +31,8 @@ Not implemented yet:
 3. **Phase 3: Backend, database and authentication** *(complete — FastAPI, SQLite, JWT auth & React integration)*
 4. **Phase 4: Inventory management and sample data** *(complete — 16 Auto Nagar simulated parts incl. conflict & missing-spec cases)*
 5. **Phase 5: AI-powered search and matching** *(complete — deterministic offline Python spec matcher via `GET /api/v1/inventory/matches`)*
-6. **Phase 6: Supplier discovery and request tracking** *(pending)*
-7. **Phase 7: Analytics dashboard** *(pending)*
+6. **Phase 6: Supplier discovery and request tracking** *(complete — Leaflet + OpenStreetMap Auto Nagar map + filtered inventory navigation)*
+7. **Phase 7: Analytics dashboard** *(complete — live SQLite metrics & clearly labeled illustrative downtime estimates)*
 8. **Phase 8: Testing, deployment and demo preparation** *(pending)*
 
 ## Tech Stack

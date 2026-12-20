@@ -199,3 +199,7 @@ export const requestsApi = {
       }),
     ),
 }
+
+export const analyticsApi = {
+  summary: () => apiRequest('/analytics/summary'),
+}

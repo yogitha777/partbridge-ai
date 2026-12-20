@@ -14,6 +14,14 @@ const PAGE_META = {
     title: 'Find Spare Parts',
     subtitle: 'Search by part name, part number, or technical specification.',
   },
+  map: {
+    title: 'Supplier Map',
+    subtitle: 'Interactive Auto Nagar, Visakhapatnam map of simulated supplier locations.',
+  },
+  analytics: {
+    title: 'Analytics',
+    subtitle: 'Live database metrics and clearly labeled illustrative downtime estimates.',
+  },
   requests: {
     title: 'Requests',
     subtitle: 'Track incoming and outgoing spare-part requests across the hub.',

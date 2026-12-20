@@ -7,6 +7,8 @@ export default function InventoryPage({
   currentFactoryId,
   factories,
   inventory,
+  supplierFilterId,
+  onClearSupplierFilter,
   onOpenAddPart,
   onDeletePart,
   onRequestPart,
@@ -17,32 +19,48 @@ export default function InventoryPage({
   const [scopeFilter, setScopeFilter] = useState('all')
 
   const factoryMap = useMemo(() => new Map(factories.map((f) => [f.id, f])), [factories])
+  const selectedSupplier = supplierFilterId ? factoryMap.get(supplierFilterId) : null
 
   const filteredParts = useMemo(() => {
     const q = searchText.trim().toLowerCase()
     return inventory.filter((part) => {
+      if (supplierFilterId && part.factoryId !== supplierFilterId) return false
       if (categoryFilter !== 'All' && part.category !== categoryFilter) return false
       if (conditionFilter !== 'All' && part.condition !== conditionFilter) return false
-      if (scopeFilter === 'mine' && part.factoryId !== currentFactoryId) return false
-      if (scopeFilter === 'nearby' && part.factoryId === currentFactoryId) return false
+      if (!supplierFilterId) {
+        if (scopeFilter === 'mine' && part.factoryId !== currentFactoryId) return false
+        if (scopeFilter === 'nearby' && part.factoryId === currentFactoryId) return false
+      }
       if (!q) return true
       const factory = factoryMap.get(part.factoryId)
       const haystack = `${part.name} ${part.partNumber} ${part.category} ${part.specs} ${factory?.name || part.factoryName || ''}`.toLowerCase()
       return haystack.includes(q)
     })
-  }, [inventory, factoryMap, currentFactoryId, searchText, categoryFilter, conditionFilter, scopeFilter])
+  }, [inventory, factoryMap, currentFactoryId, supplierFilterId, searchText, categoryFilter, conditionFilter, scopeFilter])
 
   function clearFilters() {
     setSearchText('')
     setCategoryFilter('All')
     setConditionFilter('All')
     setScopeFilter('all')
+    if (onClearSupplierFilter) onClearSupplierFilter()
   }
 
-  const hasActiveFilters = searchText.trim() !== '' || categoryFilter !== 'All' || conditionFilter !== 'All' || scopeFilter !== 'all'
+  const hasActiveFilters = Boolean(supplierFilterId) || searchText.trim() !== '' || categoryFilter !== 'All' || conditionFilter !== 'All' || scopeFilter !== 'all'
 
   return (
     <div className="space-y-4">
+      {selectedSupplier && (
+        <div className="rounded-lg bg-sky-50 border border-sky-200 px-4 py-2.5 text-xs text-sky-900 flex flex-wrap items-center justify-between gap-2">
+          <span>
+            Showing inventory for <strong>{selectedSupplier.name}</strong> ({selectedSupplier.location})
+          </span>
+          <button type="button" onClick={onClearSupplierFilter} className="rounded border border-sky-300 bg-white px-2.5 py-1 font-medium text-sky-800 hover:bg-sky-100 cursor-pointer">
+            Show All Factories
+          </button>
+        </div>
+      )}
+
       <div className="rounded-lg bg-white border border-slate-200 p-4 shadow-xs space-y-3">
         <div className="flex flex-col md:flex-row gap-3">
           <div className="relative flex-1">
@@ -65,7 +83,7 @@ export default function InventoryPage({
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
           <div className="inline-flex rounded-md border border-slate-200 p-0.5 bg-slate-50">
             {[{ id: 'all', label: 'All Stock' }, { id: 'mine', label: 'My Factory' }, { id: 'nearby', label: 'Nearby Suppliers' }].map((tab) => (
-              <button key={tab.id} type="button" onClick={() => setScopeFilter(tab.id)} className={`px-3 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${scopeFilter === tab.id ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`}>{tab.label}</button>
+              <button key={tab.id} type="button" onClick={() => { if (onClearSupplierFilter) onClearSupplierFilter(); setScopeFilter(tab.id) }} className={`px-3 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${!supplierFilterId && scopeFilter === tab.id ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`}>{tab.label}</button>
             ))}
           </div>
           <div className="flex items-center gap-3 text-xs text-slate-500">
@@ -130,7 +148,6 @@ export default function InventoryPage({
               </tbody>
             </table>
           </div>
-
           <div className="md:hidden divide-y divide-slate-100">
             {filteredParts.map((part) => {
               const factory = factoryMap.get(part.factoryId) || { id: part.factoryId, name: part.factoryName, location: part.factoryLocation }

@@ -10,11 +10,14 @@ import AuthPage from './pages/AuthPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import InventoryPage from './pages/InventoryPage.jsx'
 import FindPartsPage from './pages/FindPartsPage.jsx'
+import SuppliersMapPage from './pages/SuppliersMapPage.jsx'
 import RequestsPage from './pages/RequestsPage.jsx'
+import AnalyticsPage from './pages/AnalyticsPage.jsx'
 
 export default function App() {
   const { user, isAuthenticated, logout } = useAuth()
   const [activeTab, setActiveTab] = useState('dashboard')
+  const [supplierFilterId, setSupplierFilterId] = useState(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [factories, setFactories] = useState([])
   const [inventory, setInventory] = useState([])
@@ -67,6 +70,7 @@ export default function App() {
       setInventory([])
       setRequests([])
       setActivity([])
+      setSupplierFilterId(null)
       setActiveTab('dashboard')
     }
   }, [isAuthenticated, loadAllData])
@@ -77,6 +81,16 @@ export default function App() {
     return () => window.clearTimeout(timer)
   }, [toast])
 
+  const handleSelectTab = useCallback((tab) => {
+    if (tab !== 'inventory') setSupplierFilterId(null)
+    setActiveTab(tab)
+  }, [])
+
+  const handleViewSupplierInventory = useCallback((factoryId) => {
+    setSupplierFilterId(factoryId)
+    setActiveTab('inventory')
+  }, [])
+
   if (!isAuthenticated || !user) return <AuthPage />
 
   const currentFactory = user.factory
@@ -86,6 +100,7 @@ export default function App() {
     const created = await inventoryApi.create(newPartData)
     setInventory((prev) => [created, ...prev])
     setActivity((prev) => [{ id: `act-${Date.now()}`, type: 'inventory', message: `Saved ${created.quantity}× ${created.partNumber} (${created.name}) to SQLite.`, timestamp: 'Just now' }, ...prev])
+    setSupplierFilterId(null)
     setActiveTab('inventory')
     showToast('Spare part saved', `${created.name} (${created.partNumber}) persisted to database.`)
   }
@@ -125,9 +140,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex bg-slate-50 text-slate-900">
-      <Sidebar activeTab={activeTab} onSelectTab={setActiveTab} incomingPendingCount={incomingPendingCount} currentFactory={currentFactory} userEmail={user.email} onLogout={logout} mobileOpen={mobileMenuOpen} onCloseMobile={() => setMobileMenuOpen(false)} />
+      <Sidebar activeTab={activeTab} onSelectTab={handleSelectTab} incomingPendingCount={incomingPendingCount} currentFactory={currentFactory} userEmail={user.email} onLogout={logout} mobileOpen={mobileMenuOpen} onCloseMobile={() => setMobileMenuOpen(false)} />
       <div className="flex-1 flex flex-col min-w-0">
-        <TopBar activeTab={activeTab} onOpenMobile={() => setMobileMenuOpen(true)} onOpenAddPart={() => setAddPartOpen(true)} onNavigateSearch={() => setActiveTab('search')} />
+        <TopBar activeTab={activeTab} onOpenMobile={() => setMobileMenuOpen(true)} onOpenAddPart={() => setAddPartOpen(true)} onNavigateSearch={() => handleSelectTab('search')} />
         <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">
           {loadError && (
             <div className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800 flex items-center justify-between gap-3">
@@ -142,16 +157,18 @@ export default function App() {
             </div>
           ) : (
             <>
-              {activeTab === 'dashboard' && <DashboardPage currentFactoryId={user.factoryId} inventory={inventory} factories={factories} requests={requests} activity={activity} onNavigate={setActiveTab} onOpenAddPart={() => setAddPartOpen(true)} />}
-              {activeTab === 'inventory' && <InventoryPage currentFactoryId={user.factoryId} factories={factories} inventory={inventory} onOpenAddPart={() => setAddPartOpen(true)} onDeletePart={handleDeletePart} onRequestPart={setRequestTarget} />}
-              {activeTab === 'search' && <FindPartsPage currentFactoryId={user.factoryId} inventory={inventory} factories={factories} onRequestPart={setRequestTarget} />}
+              {activeTab === 'dashboard' && <DashboardPage currentFactoryId={user.factoryId} inventory={inventory} factories={factories} requests={requests} activity={activity} onNavigate={handleSelectTab} onOpenAddPart={() => setAddPartOpen(true)} />}
+              {activeTab === 'inventory' && <InventoryPage currentFactoryId={user.factoryId} factories={factories} inventory={inventory} supplierFilterId={supplierFilterId} onClearSupplierFilter={() => setSupplierFilterId(null)} onOpenAddPart={() => setAddPartOpen(true)} onDeletePart={handleDeletePart} onRequestPart={setRequestTarget} />}
+              {activeTab === 'search' && <FindPartsPage currentFactoryId={user.factoryId} onRequestPart={setRequestTarget} />}
+              {activeTab === 'map' && <SuppliersMapPage currentFactoryId={user.factoryId} factories={factories} inventory={inventory} onViewSupplierInventory={handleViewSupplierInventory} />}
               {activeTab === 'requests' && <RequestsPage requests={requests} onUpdateRequestStatus={handleUpdateRequestStatus} />}
+              {activeTab === 'analytics' && <AnalyticsPage />}
             </>
           )}
         </main>
         <footer className="border-t border-slate-200 bg-white px-4 sm:px-6 py-3 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2">
-          <span>PartBridge AI · Phase 3 Full-Stack MVP (FastAPI + SQLite + JWT in memory)</span>
-          <span>Simulated hub data labeled explicitly — Python AI matching planned in Phase 5.</span>
+          <span>PartBridge AI · Auto Nagar, Visakhapatnam (Leaflet + OpenStreetMap + Offline Python Matcher)</span>
+          <span>Simulated supplier data &amp; illustrative estimates labeled explicitly.</span>
         </footer>
       </div>
       <AddPartModal isOpen={addPartOpen} currentFactory={currentFactory} onClose={() => setAddPartOpen(false)} onAddPart={handleAddPart} />

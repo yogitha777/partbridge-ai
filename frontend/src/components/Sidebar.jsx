@@ -2,7 +2,9 @@ import {
   IconClose,
   IconDashboard,
   IconFactory,
+  IconAnalytics,
   IconInventory,
+  IconMapPin,
   IconRequests,
   IconSearch,
 } from './Icons.jsx'
@@ -11,7 +13,9 @@ const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: IconDashboard },
   { id: 'inventory', label: 'Inventory', icon: IconInventory },
   { id: 'search', label: 'Find Spare Parts', icon: IconSearch },
+  { id: 'map', label: 'Supplier Map', icon: IconMapPin },
   { id: 'requests', label: 'Requests', icon: IconRequests },
+  { id: 'analytics', label: 'Analytics', icon: IconAnalytics },
 ]
 
 export default function Sidebar({
