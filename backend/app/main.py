@@ -6,6 +6,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1.router import api_router
 from app.core.config import DEFAULT_REGION_CENTER, get_settings
 from app.db.init_db import init_db
+from app.db.seed import seed_database
+from app.db.session import SessionLocal
 
 settings = get_settings()
 
@@ -13,6 +15,12 @@ settings = get_settings()
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     init_db()
+    if get_settings().auto_seed_demo_data:
+        db = SessionLocal()
+        try:
+            seed_database(db)
+        finally:
+            db.close()
     yield
 
 
