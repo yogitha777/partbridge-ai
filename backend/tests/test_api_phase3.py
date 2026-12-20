@@ -279,5 +279,5 @@ def test_seed_is_idempotent(client):
     with SessionMaker() as db:
         first = seed_database(db)
         second = seed_database(db)
-    assert first == {"factories": 6, "users": 1, "inventory": 14, "requests": 5}
+    assert first == {"factories": 6, "users": 1, "inventory": 16, "requests": 5}
     assert second == {"factories": 0, "users": 0, "inventory": 0, "requests": 0}

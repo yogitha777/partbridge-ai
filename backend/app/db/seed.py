@@ -93,6 +93,8 @@ DEMO_INVENTORY = [
     ("prt-112", "fac-01", "Classical V-Belt B-52", "GATES-B52-HD", "Belts & Chains", 16, "New", 340, "Section B | Top width 17 mm | Inner length 1321 mm | Oil resistant", "belt,v-belt,b-52,b52,17mm,gates,drive"),
     ("prt-113", "fac-04", "Hydraulic Directional Control Valve", "YUK-DSG-01-3C2", "Hydraulics", 3, "Refurbished", 6800, "NG6 CETOP-3 | 24 V DC | Max 315 bar | Bench pressure tested", "hydraulic,valve,directional,cetop-3,ng6,yuken,24v"),
     ("prt-114", "fac-01", "Proximity Sensor Inductive M12", "PEP-NBB4-12GM50-E2", "Electrical & PLC", 9, "New", 1180, "M12 flush | 4 mm sensing | PNP NO | 10–30 V DC | IP67", "sensor,proximity,inductive,m12,pnp,24v,plc"),
+    ("prt-115", "fac-05", "Deep Groove Ball Bearing", "SKF-6206-2RS", "Bearings", 7, "New", 540, "ID 30 mm | OD 62 mm | Width 16 mm | Dual rubber seal", "bearing,6206,30mm,62mm,16mm,skf,ball,sealed"),
+    ("prt-116", "fac-03", "Deep Groove Ball Bearing", "GEN-6205-ZZ", "Bearings", 5, "Surplus", 260, "Metal shield ZZ | Dimensions and clearance not recorded", "bearing,6205,ball,shielded,zz"),
 ]
 
 DEMO_REQUESTS = [

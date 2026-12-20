@@ -143,6 +143,26 @@ export const factoriesApi = {
 
 export const inventoryApi = {
   list: async () => (await apiRequest('/inventory')).map(mapInventoryItem),
+  matches: async (q) => {
+    const body = await apiRequest(`/inventory/matches?q=${encodeURIComponent(q)}`)
+    return {
+      ...body,
+      matches: (body.matches || []).map((m) => ({
+        part: mapInventoryItem(m.item),
+        factory: mapFactory(m.supplier),
+        distanceKm: m.distance_km,
+        availableQuantity: m.available_quantity,
+        matchType: m.classification,
+        score: m.compatibility_score,
+        explanation: m.explanation,
+        humanVerificationRequired: Boolean(m.human_verification_required),
+        verificationWarning: m.verification_warning,
+        matchedSpecs: m.matched_specs || [],
+        conflictingSpecs: m.conflicting_specs || [],
+        missingSpecs: m.missing_specs || [],
+      })),
+    }
+  },
   create: async (item) =>
     mapInventoryItem(
       await apiRequest('/inventory', {

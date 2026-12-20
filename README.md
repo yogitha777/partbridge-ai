@@ -4,7 +4,7 @@ A hackathon project that helps factories reduce production downtime by discoveri
 
 **Sample demonstration region:** Auto Nagar, Visakhapatnam, Andhra Pradesh (later phases will use simulated factories and inventory, clearly labeled as simulated and distinguished from verified suppliers).
 
-## Current Status: Phase 3 Complete (Backend, Database & Authentication)
+## Current Status: Phases 4 & 5 Complete (Spec Data & Offline Matching Engine)
 
 Actually implemented in Phase 1:
 - Monorepo folder structure (`backend/`, `frontend/`, `docs/`)
@@ -18,8 +18,8 @@ Actually implemented in Phase 1:
 
 Not implemented yet:
 - Auth API (`/api/v1/auth/register`, `/login`, `/me`), SQLite models (`Factory`, `User`, `InventoryItem`, `SparePartRequest`), owner-enforced CRUD, idempotent Auto Nagar seed (`python -m app.db.seed`), and Login/Register UI with in-memory JWT storage (complete)
-- Spare-part inventory CRUD and Auto Nagar sample data (Phase 4)
-- Local AI-assisted search and compatibility matching engine (Phase 5)
+- Spare-part inventory CRUD and Auto Nagar sample data with structured specs, conflict & missing-spec examples (complete)
+- Offline deterministic Python technical-specification matching engine (`GET /api/v1/inventory/matches`) with exact/potential classification and Human Verification Required warnings (complete)
 - Leaflet supplier map and spare-part request tracking (Phase 6)
 - Downtime and savings analytics dashboard (Phase 7)
 - Deployment configuration and final demo preparation (Phase 8)
@@ -29,8 +29,8 @@ Not implemented yet:
 1. **Phase 1: Project setup and architecture** *(complete)*
 2. **Phase 2: Frontend UI and dashboards** *(complete — simulated session data)*
 3. **Phase 3: Backend, database and authentication** *(complete — FastAPI, SQLite, JWT auth & React integration)*
-4. **Phase 4: Inventory management and sample data** *(pending)*
-5. **Phase 5: AI-powered search and matching** *(pending)*
+4. **Phase 4: Inventory management and sample data** *(complete — 16 Auto Nagar simulated parts incl. conflict & missing-spec cases)*
+5. **Phase 5: AI-powered search and matching** *(complete — deterministic offline Python spec matcher via `GET /api/v1/inventory/matches`)*
 6. **Phase 6: Supplier discovery and request tracking** *(pending)*
 7. **Phase 7: Analytics dashboard** *(pending)*
 8. **Phase 8: Testing, deployment and demo preparation** *(pending)*
