@@ -4,7 +4,7 @@ A hackathon project that helps factories reduce production downtime by discoveri
 
 **Sample demonstration region:** Auto Nagar, Visakhapatnam, Andhra Pradesh (later phases will use simulated factories and inventory, clearly labeled as simulated and distinguished from verified suppliers).
 
-## Current Status: Phase 1 Complete (Project Setup & Architecture)
+## Current Status: Phase 2 Complete (Frontend UI & Dashboards)
 
 Actually implemented in Phase 1:
 - Monorepo folder structure (`backend/`, `frontend/`, `docs/`)
@@ -13,7 +13,7 @@ Actually implemented in Phase 1:
 - Minimal SQLite session helper (`app/db/session.py`) and minimal `Factory` stub (`app/models/factory.py`) solely for Phase 1 import integrity (full schema and auth endpoints come in Phase 3)
 - FastAPI startup entry point (`app/main.py`) with CORS and `/health` + `/api/v1/health` endpoints
 - Basic backend health check tests (`backend/tests/test_health.py`)
-- React + Vite + Tailwind CSS frontend placeholder scaffold (no dashboards or feature UI yet)
+- React + Vite + Tailwind CSS frontend MVP with Dashboard, Inventory, Find Spare Parts, and Requests screens (simulated Auto Nagar session data; ready for Phase 3–6 backend integration)
 - Architecture notes in `docs/architecture.md`
 
 Not implemented yet:
@@ -27,7 +27,7 @@ Not implemented yet:
 ## Development Roadmap (8 Phases)
 
 1. **Phase 1: Project setup and architecture** *(complete)*
-2. **Phase 2: Frontend UI and dashboards** *(pending approval)*
+2. **Phase 2: Frontend UI and dashboards** *(complete — simulated session data)*
 3. **Phase 3: Backend, database and authentication** *(pending)*
 4. **Phase 4: Inventory management and sample data** *(pending)*
 5. **Phase 5: AI-powered search and matching** *(pending)*
