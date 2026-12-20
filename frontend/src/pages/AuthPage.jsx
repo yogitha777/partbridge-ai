@@ -48,7 +48,7 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
-      <section className="lg:w-5/12 bg-slate-900 text-slate-100 p-8 lg:p-12 flex flex-col justify-between">
+      <section className="order-2 lg:order-1 lg:w-5/12 bg-slate-900 text-slate-100 p-6 sm:p-8 lg:p-12 flex flex-col justify-between">
         <div>
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-sky-600 text-white font-bold">
@@ -62,16 +62,16 @@ export default function AuthPage() {
             </div>
           </div>
 
-          <h1 className="mt-10 text-3xl font-bold tracking-tight leading-tight text-white">
+          <h1 className="mt-6 lg:mt-10 text-2xl lg:text-3xl font-bold tracking-tight leading-tight text-white">
             Reduce downtime by sourcing compatible spare parts nearby.
           </h1>
-          <p className="mt-4 text-sm text-slate-300 leading-relaxed">
+          <p className="mt-3 lg:mt-4 text-sm text-slate-300 leading-relaxed">
             Connect with local factories, industrial dealers, and repair shops across Auto Nagar,
             Visakhapatnam. Powered by FastAPI, SQLite persistence, and in-memory JWT Bearer
             authentication.
           </p>
 
-          <div className="mt-8 space-y-3 text-xs text-slate-300">
+          <div className="mt-6 lg:mt-8 space-y-2.5 lg:space-y-3 text-xs text-slate-300">
             <div className="flex items-center gap-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
               No paid API keys required — local-first architecture
@@ -87,14 +87,24 @@ export default function AuthPage() {
           </div>
         </div>
 
-        <p className="mt-10 text-[11px] text-slate-500">
-          Phase 3 Build · Auto Nagar, Visakhapatnam demo hub
+        <p className="mt-8 lg:mt-10 text-[11px] text-slate-500">
+          Demo Hub · Auto Nagar, Visakhapatnam
         </p>
       </section>
 
-      <section className="flex-1 flex items-center justify-center p-6 lg:p-12">
-        <div className="w-full max-w-md bg-white border border-slate-200 rounded-xl shadow-sm p-6 sm:p-8">
-          <div className="flex rounded-md border border-slate-200 p-0.5 bg-slate-50 mb-6">
+      <section className="order-1 lg:order-2 flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-12">
+        <div className="w-full max-w-md bg-white border border-slate-200 rounded-xl shadow-sm p-5 sm:p-8">
+          <div className="lg:hidden flex items-center gap-2.5 pb-4 mb-4 border-b border-slate-100">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-600 text-white font-bold text-xs">
+              PB
+            </div>
+            <div>
+              <div className="text-sm font-bold text-slate-900">PartBridge AI</div>
+              <div className="text-[11px] text-slate-500">Auto Nagar Hub, Visakhapatnam</div>
+            </div>
+          </div>
+
+          <div className="flex rounded-md border border-slate-200 p-0.5 bg-slate-50 mb-5">
             <button
               type="button"
               onClick={() => {
@@ -136,14 +146,15 @@ export default function AuthPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+          <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
             {mode === 'register' && (
               <>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label htmlFor="auth-full-name" className="block text-xs font-medium text-slate-700 mb-1">
                     Full Name
                   </label>
                   <input
+                    id="auth-full-name"
                     type="text"
                     required
                     value={fullName}
@@ -153,10 +164,11 @@ export default function AuthPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label htmlFor="auth-factory-name" className="block text-xs font-medium text-slate-700 mb-1">
                     Factory / Business Name
                   </label>
                   <input
+                    id="auth-factory-name"
                     type="text"
                     required
                     value={factoryName}
@@ -167,8 +179,11 @@ export default function AuthPage() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Type</label>
+                    <label htmlFor="auth-factory-type" className="block text-xs font-medium text-slate-700 mb-1">
+                      Type
+                    </label>
                     <select
+                      id="auth-factory-type"
                       value={factoryType}
                       onChange={(e) => setFactoryType(e.target.value)}
                       className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
@@ -180,10 +195,11 @@ export default function AuthPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                    <label htmlFor="auth-location" className="block text-xs font-medium text-slate-700 mb-1">
                       Location
                     </label>
                     <input
+                      id="auth-location"
                       type="text"
                       required
                       value={location}
@@ -196,8 +212,11 @@ export default function AuthPage() {
             )}
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Email</label>
+              <label htmlFor="auth-email" className="block text-xs font-medium text-slate-700 mb-1">
+                Email
+              </label>
               <input
+                id="auth-email"
                 type="email"
                 required
                 value={email}
@@ -208,8 +227,11 @@ export default function AuthPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Password</label>
+              <label htmlFor="auth-password" className="block text-xs font-medium text-slate-700 mb-1">
+                Password
+              </label>
               <input
+                id="auth-password"
                 type="password"
                 required
                 minLength={mode === 'register' ? 8 : 1}
@@ -236,13 +258,13 @@ export default function AuthPage() {
             </button>
           </form>
 
-          <div className="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+          <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
             <div className="flex items-start gap-2">
               <IconWarning className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <div className="flex-1">
                 <div className="font-semibold">Simulated Demo Account (Local Only)</div>
                 <p className="mt-0.5 text-[11px] text-amber-800">
-                  Explore the seeded Auto Nagar hub as <strong>Vizag Precision Works</strong>{' '}
+                  Explore as <strong>Vizag Precision Works</strong>{' '}
                   (<span className="font-mono">demo@vizagprecision.example</span>).
                 </p>
                 <button
@@ -258,7 +280,7 @@ export default function AuthPage() {
           </div>
 
           <p className="mt-4 text-[11px] text-center text-slate-400">
-            JWT access token is stored in memory only — refreshing the page signs you out.
+            JWT access tokens stay in memory only — refreshing signs you out.
           </p>
         </div>
       </section>

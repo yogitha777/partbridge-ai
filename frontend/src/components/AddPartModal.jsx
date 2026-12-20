@@ -106,35 +106,35 @@ export default function AddPartModal({ isOpen, currentFactory, onClose, onAddPar
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label htmlFor="add-part-name" className="block text-xs font-medium text-slate-700 mb-1">
                 Part Name *
               </label>
               <input
                 type="text"
                 value={form.name}
                 onChange={(e) => handleChange('name', e.target.value)}
-                placeholder="e.g., Tapered Roller Bearing"
+                id="add-part-name" placeholder="e.g., Tapered Roller Bearing"
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label htmlFor="add-part-number" className="block text-xs font-medium text-slate-700 mb-1">
                 Part Number *
               </label>
               <input
                 type="text"
                 value={form.partNumber}
                 onChange={(e) => handleChange('partNumber', e.target.value)}
-                placeholder="e.g., SKF-30205"
+                id="add-part-number" placeholder="e.g., SKF-30205"
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm font-mono focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Category</label>
+              <label htmlFor="add-part-category" className="block text-xs font-medium text-slate-700 mb-1">Category</label>
               <select
-                value={form.category}
+                id="add-part-category" value={form.category}
                 onChange={(e) => handleChange('category', e.target.value)}
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm bg-white focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
               >
@@ -147,21 +147,21 @@ export default function AddPartModal({ isOpen, currentFactory, onClose, onAddPar
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Quantity *</label>
+              <label htmlFor="add-part-qty" className="block text-xs font-medium text-slate-700 mb-1">Quantity *</label>
               <input
                 type="number"
                 min="1"
                 step="1"
-                value={form.quantity}
+                id="add-part-qty" value={form.quantity}
                 onChange={(e) => handleChange('quantity', e.target.value)}
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Condition</label>
+              <label htmlFor="add-part-condition" className="block text-xs font-medium text-slate-700 mb-1">Condition</label>
               <select
-                value={form.condition}
+                id="add-part-condition" value={form.condition}
                 onChange={(e) => handleChange('condition', e.target.value)}
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm bg-white focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
               >
@@ -174,7 +174,7 @@ export default function AddPartModal({ isOpen, currentFactory, onClose, onAddPar
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label htmlFor="add-part-price" className="block text-xs font-medium text-slate-700 mb-1">
                 Est. Unit Price (INR)
               </label>
               <input
@@ -183,20 +183,20 @@ export default function AddPartModal({ isOpen, currentFactory, onClose, onAddPar
                 step="1"
                 value={form.unitPriceInr}
                 onChange={(e) => handleChange('unitPriceInr', e.target.value)}
-                placeholder="Optional"
+                id="add-part-price" placeholder="Optional"
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label htmlFor="add-part-specs" className="block text-xs font-medium text-slate-700 mb-1">
                 Technical Specifications
               </label>
               <input
                 type="text"
                 value={form.specs}
                 onChange={(e) => handleChange('specs', e.target.value)}
-                placeholder="e.g., ID 25 mm | OD 52 mm | Width 16.25 mm | Steel cage"
+                id="add-part-specs" placeholder="e.g., ID 25 mm | OD 52 mm | Width 16.25 mm | Steel cage"
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
               />
             </div>

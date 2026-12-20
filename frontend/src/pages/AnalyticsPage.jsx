@@ -154,8 +154,8 @@ export default function AnalyticsPage() {
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-medium text-slate-700">{cat.category}</span>
                     <span className="text-slate-600">
-                      <strong className="text-slate-900">{cat.parts_count}</strong> parts ·{' '}
-                      {cat.units} units
+                      <strong className="text-slate-900">{cat.parts_count}</strong> {cat.parts_count === 1 ? 'part' : 'parts'} ·{' '}
+                      {cat.units} {cat.units === 1 ? 'unit' : 'units'}
                     </span>
                   </div>
                   <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
@@ -176,7 +176,10 @@ export default function AnalyticsPage() {
           <h2 className="text-sm font-semibold text-slate-900">
             Supplier Stock &amp; Request Activity
           </h2>
-          <SimulatedBadge label={`${data.simulated_suppliers_count} Simulated Suppliers`} />
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] text-slate-500">Excludes your factory&apos;s own inventory</span>
+            <SimulatedBadge label={`${data.simulated_suppliers_count} Simulated Suppliers`} />
+          </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">

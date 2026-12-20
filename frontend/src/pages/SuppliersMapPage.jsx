@@ -119,7 +119,7 @@ export default function SuppliersMapPage({
         <div style="font-size:11px;color:#64748b;margin-bottom:6px;"></div>
         <div style="font-size:11px;color:#0f172a;margin-bottom:4px;">Available spare parts: <strong>${partsCount}</strong></div>
         <div style="font-size:10px;font-weight:600;color:${factory.isSimulated ? '#92400e' : '#0369a1'};background:${factory.isSimulated ? '#fffbeb' : '#f0f9ff'};border:1px solid ${factory.isSimulated ? '#fde68a' : '#bae6fd'};padding:2px 6px;border-radius:4px;display:inline-block;margin-bottom:8px;"></div>
-        <div><button type="button" data-view-inv="true" style="width:100%;background:#0f172a;color:#fff;border:none;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:600;cursor:pointer;">View Available Inventory →</button></div>
+        <div><button type="button" data-view-inv="true" style="width:100%;background:#0f172a;color:#fff;border:none;border-radius:6px;padding:10px 12px;min-height:42px;font-size:12px;font-weight:600;cursor:pointer;">View Available Inventory →</button></div>
       `
       popupEl.children[0].textContent = factory.name
       popupEl.children[1].textContent = factory.type

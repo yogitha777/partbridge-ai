@@ -96,7 +96,7 @@ export default function RequestModal({ target, onClose, onConfirmRequest }) {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label htmlFor="req-qty" className="block text-xs font-medium text-slate-700 mb-1">
                 Quantity (max {part.quantity})
               </label>
               <input
@@ -104,7 +104,7 @@ export default function RequestModal({ target, onClose, onConfirmRequest }) {
                 min="1"
                 max={part.quantity}
                 step="1"
-                value={quantity}
+                id="req-qty" value={quantity}
                 onChange={(e) => {
                   setQuantity(e.target.value)
                   if (error) setError('')
@@ -114,9 +114,9 @@ export default function RequestModal({ target, onClose, onConfirmRequest }) {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Urgency</label>
+              <label htmlFor="req-urgency" className="block text-xs font-medium text-slate-700 mb-1">Urgency</label>
               <select
-                value={urgency}
+                id="req-urgency" value={urgency}
                 onChange={(e) => setUrgency(e.target.value)}
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm bg-white focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
               >
@@ -128,12 +128,12 @@ export default function RequestModal({ target, onClose, onConfirmRequest }) {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label htmlFor="req-note" className="block text-xs font-medium text-slate-700 mb-1">
               Note to Supplier
             </label>
             <textarea
               rows={3}
-              value={note}
+              id="req-note" value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Include required specs to confirm, pickup time, or machine details..."
               className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"

@@ -29,7 +29,7 @@ export default function App() {
   const [requestTarget, setRequestTarget] = useState(null)
   const [toast, setToast] = useState(null)
 
-  const showToast = useCallback((title, message) => setToast({ title, message }), [])
+  const showToast = useCallback((title, message, variant = 'success') => setToast({ title, message, variant }), [])
 
   const loadAllData = useCallback(async () => {
     if (!isAuthenticated) return
@@ -112,7 +112,7 @@ export default function App() {
       setActivity((prev) => [{ id: `act-${Date.now()}`, type: 'inventory', message: `Removed ${part.partNumber} (${part.name}) from your inventory.`, timestamp: 'Just now' }, ...prev])
       showToast('Spare part deleted', `${part.partNumber} removed from SQLite.`)
     } catch (err) {
-      showToast('Delete failed', err.message || 'Could not delete item.')
+      showToast('Delete failed', err.message || 'Could not delete item.', 'error')
     }
   }
 
@@ -123,7 +123,7 @@ export default function App() {
       setActivity((prev) => [{ id: `act-${Date.now()}`, type: 'request', message: `Sent ${urgency.toLowerCase()} request ${created.id} to ${factory.name} for ${quantity}× ${part.partNumber}.`, timestamp: 'Just now' }, ...prev])
       showToast('Request submitted', `${created.id} saved and sent to ${factory.name}.`)
     } catch (err) {
-      showToast('Request failed', err.message || 'Could not create request.')
+      showToast('Request failed', err.message || 'Could not create request.', 'error')
     }
   }
 
@@ -134,7 +134,7 @@ export default function App() {
       setActivity((prev) => [{ id: `act-${Date.now()}`, type: nextStatus.toLowerCase(), message: `${updated.id} (${updated.partNumber}) marked ${nextStatus}.`, timestamp: 'Just now' }, ...prev])
       showToast('Request updated', `${updated.id} status persisted as ${nextStatus}.`)
     } catch (err) {
-      showToast('Update failed', err.message || 'Could not update request status.')
+      showToast('Update failed', err.message || 'Could not update request status.', 'error')
     }
   }
 

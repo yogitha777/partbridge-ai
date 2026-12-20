@@ -107,7 +107,12 @@ export function mapInventoryItem(raw) {
 }
 
 export function mapRequest(raw) {
-  const dt = raw.created_at ? new Date(raw.created_at) : null
+  let dt = null
+  if (raw.created_at) {
+    const iso = String(raw.created_at)
+    const hasTz = /(?:Z|[+-]\d{2}:\d{2})$/i.test(iso)
+    dt = new Date(hasTz ? iso : `${iso}Z`)
+  }
   const formatted = dt && !Number.isNaN(dt.getTime())
     ? `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`
     : ''
